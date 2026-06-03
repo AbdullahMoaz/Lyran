@@ -1,0 +1,525 @@
+/* =========================================
+   LYRAN HEADER & FOOTER STYLES
+========================================= */
+
+:root {
+    --lyran-bg-deep: #0a0a18;
+    --lyran-neon-cyan: #00ffff;
+    --lyran-electric-violet: #8b5cf6;
+    --lyran-text-dim: #94a3b8;
+    --lyran-glass-bg: rgba(255, 255, 255, 0.03);
+    --lyran-glass-border: rgba(255, 255, 255, 0.08);
+    --lyran-text-white: #ffffff;
+    --lyran-success: #10b981;
+    --lyran-error: #ff4b4b;
+}
+
+/* Header Styles */
+.lyran-main-header {
+    width: 100%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--lyran-glass-border);
+}
+
+.lyran-header-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lyran-brand-logo {
+    height: 28px;
+    width: auto;
+    display: block;
+}
+
+/* Nav Links Styling */
+.lyran-nav-links a {
+    color: var(--lyran-text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0 18px;
+    transition: 0.2s ease;
+}
+
+.lyran-nav-links a:hover, 
+.lyran-nav-links a.lyran-active {
+    color: var(--lyran-text-white);
+}
+
+.lyran-nav-links.lyran-central a.lyran-active {
+    position: relative;
+    color: var(--lyran-electric-violet);
+}
+
+.lyran-nav-links.lyran-central a.lyran-active::after {
+    content: '';
+    position: absolute;
+    bottom: -26px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--lyran-electric-violet);
+    box-shadow: 0 0 10px var(--lyran-electric-violet);
+}
+
+/* Public Header Specifics */
+.lyran-public-nav { 
+    background: rgba(10, 10, 24, 0.8); 
+    backdrop-filter: blur(12px); 
+}
+
+.lyran-auth-actions { 
+    display: flex; 
+    align-items: center; 
+    gap: 20px; 
+}
+
+.lyran-btn-login { 
+    color: var(--lyran-text-white); 
+    text-decoration: none; 
+    font-weight: 600; 
+    font-size: 0.9rem; 
+    transition: 0.2s;
+}
+
+.lyran-btn-login:hover {
+    color: var(--lyran-neon-cyan);
+}
+
+.lyran-btn-get-started {
+    background: var(--lyran-electric-violet);
+    color: var(--lyran-text-white);
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.lyran-btn-get-started:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+}
+
+/* Auth Header Specifics */
+.lyran-auth-nav { 
+    background: var(--lyran-bg-deep); 
+}
+
+.lyran-left-section { 
+    display: flex; 
+    align-items: center; 
+    gap: 32px; 
+}
+
+.lyran-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--lyran-glass-border);
+    transition: 0.3s;
+}
+
+.lyran-search-bar:focus-within {
+    border-color: var(--lyran-neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.lyran-search-bar input {
+    background: transparent;
+    border: none;
+    color: var(--lyran-text-white);
+    outline: none;
+    width: 180px;
+    font-size: 0.85rem;
+}
+
+.lyran-search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.lyran-user-controls { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+}
+
+.lyran-icon-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    color: var(--lyran-text-dim);
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.lyran-icon-btn:hover {
+    color: var(--lyran-neon-cyan);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lyran-user-avatar-wrapper img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--lyran-electric-violet);
+    object-fit: cover;
+}
+
+/* Messages */
+.lyran-messages-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 1001;
+    max-width: 400px;
+}
+
+.lyran-alert {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.lyran-alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--lyran-success);
+    color: var(--lyran-success);
+}
+
+.lyran-alert-error {
+    background: rgba(255, 75, 75, 0.1);
+    border: 1px solid var(--lyran-error);
+    color: var(--lyran-error);
+}
+
+/* Main Content Spacing */
+.lyran-main-content {
+    min-height: calc(100vh - 72px);
+    padding-top: 72px;
+}
+
+.lyran-authenticated-content {
+    padding-top: 72px;
+}
+
+.lyran-public-content {
+    padding-top: 72px;
+}
+
+/* Footer Styles */
+.lyran-universal-footer {
+    background: #05050a; /* Darker than main background for depth */
+    border-top: 1px solid var(--lyran-glass-border);
+    padding: 80px 0 0 0;
+    margin-top: 100px;
+}
+
+.lyran-footer-main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 60px 40px;
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.lyran-brand-info {
+    max-width: 320px;
+}
+
+.lyran-brand-logo-footer {
+    height: 28px;
+    margin-bottom: 24px;
+    display: block;
+}
+
+.lyran-brand-description {
+    color: var(--lyran-text-dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.lyran-footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    flex-grow: 1;
+}
+
+.lyran-footer-column h4 {
+    color: var(--lyran-text-white);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.lyran-footer-column ul {
+    list-style: none;
+}
+
+.lyran-footer-column ul li {
+    margin-bottom: 14px;
+}
+
+.lyran-footer-column ul li a {
+    color: var(--lyran-text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lyran-footer-column ul li a:hover {
+    color: var(--lyran-text-white);
+    transform: translateX(5px);
+}
+
+.lyran-footer-column ul li a i {
+    width: 16px;
+    height: 16px;
+}
+
+/* Bottom Bar */
+.lyran-footer-bottom-bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px 40px;
+}
+
+.lyran-footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lyran-copyright {
+    color: var(--lyran-text-dim);
+    font-size: 0.85rem;
+}
+
+.lyran-footer-utils {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.lyran-util-link {
+    color: var(--lyran-text-dim);
+    transition: 0.3s;
+}
+
+.lyran-util-link:hover {
+    color: var(--lyran-text-white);
+}
+
+.lyran-util-link i {
+    width: 20px;
+}
+
+.lyran-status-badge {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--lyran-glass-border);
+    padding: 8px 16px;
+    border-radius: 100px;
+}
+
+.lyran-status-text {
+    font-size: 0.85rem;
+    color: var(--lyran-text-dim);
+}
+
+.lyran-status-online {
+    color: #10b981; /* Green */
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+/* Glass Utility */
+.lyran-glass {
+    background: var(--lyran-glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--lyran-glass-border);
+    border-radius: 24px;
+}
+
+.lyran-glass-top {
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--lyran-glass-border);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .lyran-main-header {
+        padding: 0 20px;
+    }
+    
+    .lyran-footer-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .lyran-footer-main-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .lyran-brand-info {
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .lyran-main-header {
+        height: auto;
+        padding: 16px 20px;
+    }
+    
+    .lyran-header-container {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .lyran-left-section {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .lyran-search-bar input {
+        width: 150px;
+    }
+    
+    .lyran-nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .lyran-nav-links a {
+        margin: 0 8px;
+        font-size: 0.85rem;
+    }
+    
+    .lyran-auth-actions {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .lyran-user-controls {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .lyran-main-content {
+        padding-top: 120px;
+    }
+    
+    .lyran-universal-footer {
+        padding: 60px 0 0 0;
+        margin-top: 60px;
+    }
+    
+    .lyran-footer-main-container {
+        padding: 0 20px 40px 20px;
+    }
+    
+    .lyran-footer-links-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .lyran-brand-info {
+        grid-column: span 1;
+    }
+    
+    .lyran-footer-bottom-bar {
+        padding: 20px 20px;
+    }
+    
+    .lyran-footer-bottom-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .lyran-footer-utils {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .lyran-brand-logo {
+        height: 24px;
+    }
+    
+    .lyran-btn-get-started {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+    
+    .lyran-search-bar {
+        padding: 6px 12px;
+    }
+    
+    .lyran-search-bar input {
+        width: 120px;
+        font-size: 0.8rem;
+    }
+    
+    .lyran-icon-btn {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .lyran-user-avatar-wrapper img {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .lyran-footer-main-container {
+        padding: 0 16px 30px 16px;
+    }
+    
+    .lyran-footer-bottom-bar {
+        padding: 16px 16px;
+    }
+    
+    .lyran-footer-utils {
+        gap: 16px;
+    }
+    
+    .lyran-status-badge {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}

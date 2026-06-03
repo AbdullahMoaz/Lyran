@@ -1,0 +1,502 @@
+/* =========================================
+   LYRAN PROFILE PAGE STYLES
+========================================= */
+
+:root {
+    --lyran-bg-deep: #0a0a18;
+    --lyran-neon-cyan: #00ffff;
+    --lyran-electric-violet: #8b5cf6;
+    --lyran-text-white: #ffffff;
+    --lyran-text-dim: #94a3b8;
+    --lyran-glass-bg: rgba(255, 255, 255, 0.03);
+    --lyran-glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--lyran-bg-deep);
+    color: var(--lyran-text-white);
+    overflow-x: hidden;
+}
+
+.lyran-history-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+    padding: 120px 40px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Empty State */
+.lyran-empty-state {
+    text-align: center;
+    padding: 60px 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+.lyran-empty-state i {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 20px;
+    color: var(--lyran-text-dim);
+}
+
+.lyran-empty-state h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--lyran-text-white);
+}
+
+.lyran-empty-state p {
+    color: var(--lyran-text-dim);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* Token Display */
+.lyran-tokens {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--lyran-electric-violet);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+/* Background */
+.lyran-nebula-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.lyran-orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(150px);
+    opacity: 0.1;
+}
+
+.lyran-orb-1 {
+    top: -10%;
+    left: -10%;
+    background: var(--lyran-neon-cyan);
+}
+
+.lyran-orb-2 {
+    bottom: -10%;
+    right: -10%;
+    background: var(--lyran-electric-violet);
+}
+
+.lyran-glass {
+    background: var(--lyran-glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--lyran-glass-border);
+    border-radius: 24px;
+}
+
+/* Sidebar */
+.lyran-profile-sidebar {
+    padding: 40px 30px;
+    height: fit-content;
+    text-align: center;
+}
+
+.lyran-avatar-ring {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    border: 2px solid var(--lyran-neon-cyan);
+    border-radius: 50%;
+    padding: 5px;
+}
+
+.lyran-avatar {
+    width: 100%;
+    height: 100%;
+    background: var(--lyran-electric-violet);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--lyran-bg-deep);
+}
+
+.lyran-status-dot {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    background: #10b981;
+    border: 3px solid var(--lyran-bg-deep);
+    border-radius: 50%;
+}
+
+.lyran-user-identity h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.lyran-user-identity p {
+    font-size: 0.85rem;
+    color: var(--lyran-text-dim);
+    margin-bottom: 30px;
+}
+
+.lyran-profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.lyran-btn-primary {
+    background: var(--lyran-electric-violet);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lyran-btn-primary:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+}
+
+.lyran-btn-outline {
+    background: transparent;
+    border: 1px solid var(--lyran-glass-border);
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lyran-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--lyran-neon-cyan);
+}
+
+.lyran-usage-stats {
+    padding: 24px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.lyran-usage-stats h3 {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--lyran-text-dim);
+    margin-bottom: 20px;
+}
+
+.lyran-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.lyran-progress-bar {
+    height: 6px;
+    background: #1a1a2e;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.lyran-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--lyran-neon-cyan), var(--lyran-electric-violet));
+}
+
+.lyran-plan-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--lyran-neon-cyan);
+    background: rgba(0, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* Archive Main */
+.lyran-archive-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+}
+
+.lyran-header-text h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.lyran-gradient-text {
+    background: linear-gradient(90deg, var(--lyran-neon-cyan), var(--lyran-electric-violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.lyran-header-text p {
+    color: var(--lyran-text-dim);
+}
+
+.lyran-filter-group {
+    display: flex;
+    gap: 12px;
+}
+
+.lyran-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    width: 300px;
+}
+
+.lyran-search-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    width: 100%;
+    padding: 12px 0;
+}
+
+.lyran-search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.lyran-btn-icon {
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lyran-text-dim);
+    transition: 0.3s;
+}
+
+.lyran-btn-icon:hover {
+    color: var(--lyran-neon-cyan);
+}
+
+/* Timeline List */
+.lyran-history-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 24px;
+    margin-bottom: 16px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.lyran-history-item:hover {
+    border-color: var(--lyran-neon-cyan);
+    transform: translateX(10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lyran-item-visual {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--lyran-glass-border);
+}
+
+.lyran-item-info {
+    flex: 1;
+}
+
+.lyran-item-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.lyran-item-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 0.8rem;
+    color: var(--lyran-text-dim);
+    align-items: center;
+}
+
+.lyran-item-meta i {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+}
+
+.lyran-category {
+    color: var(--lyran-electric-violet);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.lyran-item-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.lyran-btn-view {
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid var(--lyran-neon-cyan);
+    color: var(--lyran-neon-cyan);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lyran-btn-view:hover {
+    background: rgba(0, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.lyran-btn-delete {
+    background: rgba(255, 75, 75, 0.1);
+    border: 1px solid #ff4b4b;
+    color: #ff4b4b;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lyran-btn-delete:hover {
+    background: rgba(255, 75, 75, 0.2);
+    transform: translateY(-2px);
+}
+
+.lyran-btn-load-more {
+    width: 100%;
+    margin-top: 40px;
+    padding: 16px;
+    border-radius: 16px;
+    color: var(--lyran-text-dim);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lyran-btn-load-more:hover {
+    color: white;
+    border-color: var(--lyran-electric-violet);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .lyran-history-layout {
+        grid-template-columns: 280px 1fr;
+        gap: 30px;
+    }
+    
+    .lyran-search-box {
+        width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .lyran-history-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 0 20px;
+    }
+    
+    .lyran-profile-sidebar {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .lyran-archive-header {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+    
+    .lyran-filter-group {
+        width: 100%;
+    }
+    
+    .lyran-search-box {
+        width: 100%;
+    }
+    
+    .lyran-history-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .lyran-item-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .lyran-history-layout {
+        margin: 40px auto;
+        padding: 0 16px;
+    }
+    
+    .lyran-profile-sidebar {
+        padding: 30px 20px;
+    }
+    
+    .lyran-header-text h1 {
+        font-size: 2rem;
+    }
+    
+    .lyran-item-meta {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    
+    .lyran-item-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .lyran-btn-view,
+    .lyran-btn-delete {
+        justify-content: center;
+    }
+}

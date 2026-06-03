@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+
+<main class="lyran-signup-wrapper">
+    <div class="lyran-signup-card">
+        {% if messages %}
+            <div class="lyran-messages">
+                {% for message in messages %}
+                    <div class="lyran-alert lyran-alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <header class="lyran-card-header">
+            <h1>Create Account</h1>
+            <p>Join the next generation of Generative AI.</p>
+        </header>
+
+        <form id="lyran-signup-form" method="post">
+            {% csrf_token %}
+            <div class="lyran-input-group">
+                <label>Username</label>
+                <div class="lyran-input-wrapper">
+                    <i data-lucide="user" class="lyran-input-icon"></i>
+                    <input type="text" name="username" placeholder="A Unique username" required>
+                </div>
+            </div>
+
+            <div class="lyran-input-row">
+                <div class="lyran-input-group">
+                    <label>First Name</label>
+                    <div class="lyran-input-wrapper">
+                        <i data-lucide="user" class="lyran-input-icon"></i>
+                        <input type="text" name="fname" placeholder="Your first name" required>
+                    </div>
+                </div>
+                <div class="lyran-input-group">
+                    <label>Last Name</label>
+                    <div class="lyran-input-wrapper">
+                        <i data-lucide="user" class="lyran-input-icon"></i>
+                        <input type="text" name="lname" placeholder="Your last name" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lyran-input-group">
+                <label>Email Address</label>
+                <div class="lyran-input-wrapper">
+                    <i data-lucide="mail" class="lyran-input-icon"></i>
+                    <input type="email" name="email" placeholder="name@company.com" required>
+                </div>
+            </div>
+
+            <div class="lyran-input-row">
+                <div class="lyran-input-group">
+                    <label>Password</label>
+                    <div class="lyran-input-wrapper">
+                        <i data-lucide="lock" class="lyran-input-icon"></i>
+                        <input type="password" name="password" id="lyran-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="lyran-input-group">
+                    <label>Confirm</label>
+                    <div class="lyran-input-wrapper">
+                        <i data-lucide="shield-check" class="lyran-input-icon"></i>
+                        <input type="password" name="cpassword" id="lyran-confirm-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lyran-terms-row">
+                <label class="lyran-checkbox-container">
+                    <input type="checkbox" name="terms" required>
+                    <span class="lyran-checkmark"></span>
+                    I agree to the <a href="{% url 'terms' %}">Terms of Service</a> and <a href="{% url 'privacy' %}">Privacy Policy</a>.
+                </label>
+            </div>
+
+            <button type="submit" class="lyran-signup-btn">Create Account</button>
+        </form>
+
+        <footer class="lyran-card-footer">
+            <p>Already have an account? <a href="{% url 'login' %}">Log in here</a></p>
+        </footer>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    
+    const confirmPassword = document.getElementById('lyran-confirm-password');
+
+    // Reset border on input
+    confirmPassword.addEventListener('input', () => {
+        confirmPassword.style.borderColor = '';
+    });
+});
+</script>
+{% endblock %}

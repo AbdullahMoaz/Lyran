@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/generate.css' %}">
+
+<div class="lyran-nebula-bg">
+    <div class="lyran-orb lyran-orb-1"></div>
+    <div class="lyran-orb lyran-orb-2"></div>
+</div>
+
+<div class="lyran-workspace-layout">
+    <aside class="lyran-control-panel lyran-glass">
+        <div class="lyran-panel-header">
+            <h2>Movie Review Generator</h2>
+            <p>Describe a movie to generate a comprehensive review.</p>
+        </div>
+
+        <form class="lyran-config-form" id="reviewForm">
+            {% csrf_token %}
+            <div class="lyran-input-group">
+                <label>MOVIE NAME</label>
+                <div class="lyran-input-wrapper">
+                    <input type="text" name="movie_name" placeholder="Enter the movie name..." class="lyran-glass-input" required>
+                </div>
+            </div>
+
+            <div class="lyran-input-group">
+                <label>MOVIE DESCRIPTION (12-40 words)</label>
+                <div class="lyran-textarea-wrapper">
+                    <textarea name="movie_description" placeholder="Describe the movie plot, characters, and key elements..." class="lyran-glass-input" rows="4" required minlength="12" maxlength="200"></textarea>
+                    <div class="lyran-word-count">
+                        <span id="wordCount">0</span> / 40 words
+                    </div>
+                </div>
+            </div>
+
+            <div class="lyran-input-group">
+                <label>REVIEW SENTIMENT</label>
+                <div class="lyran-select-wrapper">
+                    <select name="sentiment" class="lyran-glass-select">
+                        <option value="default">Select Review Sentiment</option>
+                        <option value="positive">Positive Review</option>
+                        <option value="negative">Negative Review</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="lyran-token-info lyran-glass">
+                <div class="lyran-token-info-content">
+                    <i data-lucide="zap"></i>
+                    <span>Each review costs <strong>30 tokens</strong></span>
+                </div>
+                <div class="lyran-token-balance">
+                    <span>Balance: <strong><span class="lyran-token-display">{{ tokens_remaining }}</span></strong> tokens</span>
+                </div>
+            </div>
+
+            <button type="submit" class="lyran-btn-generate">
+                <i data-lucide="film"></i>
+                Generate Review
+            </button>
+        </form>
+    </aside>
+
+    <main class="lyran-output-viewer">
+
+        <article class="lyran-generated-doc">
+            {% if current_content %}
+            <div class="lyran-content-item lyran-glass">
+                <div class="lyran-content-header">
+                    <h3 class="lyran-content-title">{{ current_content.movie_title }}</h3>
+                    <div class="lyran-content-meta">
+                        <span class="lyran-meta-item">
+                            <i data-lucide="calendar"></i>
+                            {{ current_content.created_at|date:"M d, Y" }}
+                        </span>
+                        <span class="lyran-meta-item">
+                            <i data-lucide="clock"></i>
+                            {{ current_content.created_at|date:"H:i" }}
+                        </span>
+                        <span class="lyran-meta-item">
+                            <i data-lucide="zap"></i>
+                            {{ current_content.tokens_used }} tokens
+                        </span>
+                    </div>
+                    <div class="lyran-content-tags">
+                        <span class="lyran-tag">{{ current_content.tone }}</span>
+                        <span class="lyran-tag">{{ current_content.length }}</span>
+                    </div>
+                </div>
+                
+                <div class="lyran-content-body">
+                    <p>{{ current_content.output|linebreaks }}</p>
+                </div>
+                
+            </div>
+            {% else %}
+            <div class="lyran-empty-state lyran-glass">
+                <i data-lucide="file-text"></i>
+                <h3>No review generated yet</h3>
+                <p>Enter Movie name and description and click generate to create review.</p>
+            </div>
+            {% endif %}
+        </article>
+    </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    
+    // Word count validation
+    const textarea = document.querySelector('textarea[name="movie_description"]');
+    const wordCountSpan = document.getElementById('wordCount');
+    
+    function updateWordCount() {
+        const text = textarea.value.trim();
+        const words = text.split(/\s+/).filter(word => word.length > 0);
+        const wordCount = words.length;
+        
+        wordCountSpan.textContent = wordCount;
+        
+        // Update styling based on word count
+        const wordCountDiv = document.querySelector('.lyran-word-count');
+        if (wordCount >= 12 && wordCount <= 40) {
+            wordCountDiv.classList.remove('invalid');
+            wordCountDiv.classList.add('valid');
+        } else {
+            wordCountDiv.classList.remove('valid');
+            wordCountDiv.classList.add('invalid');
+        }
+        
+        return wordCount;
+    }
+    
+    if (textarea) {
+        textarea.addEventListener('input', updateWordCount);
+        textarea.addEventListener('keyup', updateWordCount);
+        updateWordCount(); // Initialize on load
+    }
+    
+    // Handle form submission
+    const form = document.querySelector('.lyran-config-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values and validate
+            const movieName = document.querySelector('input[name="movie_name"]').value.trim();
+            const movieDescription = document.querySelector('textarea[name="movie_description"]').value.trim();
+            const sentiment = document.querySelector('select[name="sentiment"]').value;
+            
+            // Validation
+            if (!movieName) {
+                showMessage('Please enter a movie name', 'error');
+                return;
+            }
+            
+            if (!movieDescription) {
+                showMessage('Please enter a movie description', 'error');
+                return;
+            }
+            
+            const wordCount = movieDescription.split(/\s+/).filter(word => word.length > 0).length;
+            if (wordCount < 12 || wordCount > 40) {
+                showMessage('Description must be between 12 and 40 words', 'error');
+                return;
+            }
+            
+            if (sentiment === 'default') {
+                showMessage('Please select a review sentiment', 'error');
+                return;
+            }
+            
+            console.log('Form data:', { movieName, movieDescription, sentiment, wordCount });
+            
+            const formData = new FormData(form);
+            const generateBtn = form.querySelector('.lyran-btn-generate');
+            const originalText = generateBtn.innerHTML;
+            
+            // Debug: Show what FormData is sending
+            console.log('FormData contents:');
+            for (let [key, value] of formData.entries()) {
+                console.log(`${key}: ${value}`);
+            }
+            
+            // Show loading state
+            generateBtn.innerHTML = '<i data-lucide="loader-2"></i> Generating...';
+            generateBtn.disabled = true;
+            
+            fetch('{% url "generate" %}', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Update current content display
+                    updateContentDisplay(data.content);
+                    
+                    // Update token display
+                    updateTokenDisplay(data.tokens_remaining);
+                    
+                    // Show success message
+                    showMessage('Content generated successfully!', 'success');
+                    
+                    // Reset form
+                    form.reset();
+                } else {
+                    showMessage(data.message || 'Generation failed', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('Generation failed. Please try again.', 'error');
+            })
+            .finally(() => {
+                // Restore button state
+                generateBtn.innerHTML = originalText;
+                generateBtn.disabled = false;
+            });
+        });
+    }
+});
+
+function updateContentDisplay(contentData) {
+    const contentItem = document.querySelector('.lyran-content-item');
+    const emptyState = document.querySelector('.lyran-empty-state');
+    const outputViewer = document.querySelector('.lyran-output-viewer');
+    
+    if (emptyState) {
+        emptyState.remove();
+    }
+    
+    if (!contentItem) {
+        // Create content item if it doesn't exist
+        const article = document.createElement('article');
+        article.className = 'lyran-generated-doc lyran-glass';
+        article.innerHTML = `
+            <div class="lyran-content-item lyran-glass">
+                <div class="lyran-content-header">
+                    <h3 class="lyran-content-title">${contentData.output.substring(0, 50)}...</h3>
+                    <div class="lyran-content-meta">
+                        <span class="lyran-meta-item">
+                            <i data-lucide="calendar"></i>
+                            ${new Date(contentData.created_at).toLocaleDateString()}
+                        </span>
+                        <span class="lyran-meta-item">
+                            <i data-lucide="zap"></i>
+                            ${contentData.tokens_used} tokens
+                        </span>
+                    </div>
+                </div>
+                <div class="lyran-content-body">
+                    ${contentData.output}
+                </div>
+            </div>
+        `;
+        outputViewer.appendChild(article);
+    } else {
+        // Update existing content
+        contentItem.querySelector('.lyran-content-title').textContent = contentData.output.substring(0, 50) + '...';
+        contentItem.querySelector('.lyran-content-body').innerHTML = contentData.output;
+        
+        // Update meta
+        const metaItems = contentItem.querySelectorAll('.lyran-meta-item');
+        metaItems[0].innerHTML = `<i data-lucide="calendar"></i> ${new Date(contentData.created_at).toLocaleDateString()}`;
+        metaItems[1].innerHTML = `<i data-lucide="zap"></i> ${contentData.tokens_used} tokens`;
+    }
+    
+    // Re-initialize Lucide icons for new elements
+    lucide.createIcons();
+}
+
+function updateTokenDisplay(tokensRemaining) {
+    const tokenDisplay = document.querySelector('.lyran-token-display');
+    if (tokenDisplay) {
+        tokenDisplay.textContent = tokensRemaining;
+    }
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function showMessage(message, type) {
+    // Create message element
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `lyran-alert lyran-alert-${type}`;
+    messageDiv.textContent = message;
+    messageDiv.style.cssText = `
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 1001;
+        padding: 16px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: opacity 0.3s ease;
+        backdrop-filter: blur(10px);
+    `;
+    
+    if (type === 'success') {
+        messageDiv.style.cssText += `
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+        `;
+    } else {
+        messageDiv.style.cssText += `
+            background: rgba(255, 75, 75, 0.1);
+            border: 1px solid #ff4b4b;
+            color: #ff4b4b;
+        `;
+    }
+    
+    document.body.appendChild(messageDiv);
+    
+    // Auto-remove after 3 seconds
+    setTimeout(() => {
+        messageDiv.style.opacity = '0';
+        setTimeout(() => {
+            document.body.removeChild(messageDiv);
+        }, 300);
+    }, 3000);
+}
+</script>
+{% endblock %}

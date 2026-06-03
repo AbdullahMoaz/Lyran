@@ -1,0 +1,253 @@
+/* =========================================
+   LYRAN LOGIN PAGE STYLES
+========================================= */
+
+:root {
+    --lyran-bg-dark: #0f0f1b;
+    --lyran-card-bg: #161624;
+    --lyran-input-bg: #0d0d18;
+    --lyran-primary-blue: #2563eb;
+    --lyran-text-white: #ffffff;
+    --lyran-text-muted: #94a3b8;
+    --lyran-border-subtle: rgba(255, 255, 255, 0.05);
+    --lyran-error-red: #ff4d4d;
+    --lyran-success-green: #10b981;
+}
+
+/* Login Page Styles */
+.lyran-login-wrapper {
+    width: 50%;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0 auto;
+    position: relative;
+}
+
+.lyran-login-card {
+    background: var(--lyran-card-bg);
+    padding: 48px;
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+/* Messages */
+.lyran-messages {
+    margin-bottom: 24px;
+}
+
+.lyran-alert {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-weight: 500;
+    animation: slideIn 0.3s ease;
+}
+
+.lyran-alert-error {
+    background: var(--lyran-error-red);
+    color: var(--lyran-text-white);
+    border: 1px solid rgba(255, 77, 77, 0.2);
+}
+
+.lyran-alert-success {
+    background: var(--lyran-success-green);
+    color: var(--lyran-text-white);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.lyran-card-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.lyran-card-header p {
+    color: var(--lyran-text-muted);
+    font-size: 1rem;
+    margin-bottom: 40px;
+}
+
+/* Form Styles */
+.lyran-input-group {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.lyran-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--lyran-text-muted);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.lyran-forgot-link {
+    font-size: 0.75rem;
+    color: var(--lyran-primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.lyran-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lyran-input-icon {
+    position: absolute;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    color: var(--lyran-text-muted);
+}
+
+input[type="email"], 
+input[type="password"] {
+    width: 100%;
+    background: var(--lyran-input-bg);
+    border: 1px solid var(--lyran-border-subtle);
+    border-radius: 12px;
+    padding: 14px 14px 14px 48px;
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--lyran-primary-blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* Checkbox */
+.lyran-options-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.lyran-checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--lyran-text-muted);
+    user-select: none;
+}
+
+.lyran-checkbox-container input {
+    display: none;
+}
+
+.lyran-checkmark {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--lyran-text-muted);
+    border-radius: 50%;
+    margin-right: 10px;
+    position: relative;
+}
+
+.lyran-checkbox-container input:checked + .lyran-checkmark {
+    background: var(--lyran-primary-blue);
+    border-color: var(--lyran-primary-blue);
+}
+
+/* Button */
+.lyran-login-btn {
+    width: 100%;
+    background: var(--lyran-primary-blue);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.lyran-login-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Divider */
+.lyran-divider {
+    margin: 32px 0;
+    position: relative;
+    border-bottom: 1px solid var(--lyran-border-subtle);
+}
+
+.lyran-divider span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--lyran-card-bg);
+    padding: 0 12px;
+    color: var(--lyran-text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* Footer */
+.lyran-card-footer p {
+    font-size: 0.85rem;
+    color: var(--lyran-text-muted);
+}
+
+.lyran-card-footer a {
+    color: var(--lyran-primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lyran-login-wrapper {
+        width: 90%;
+        padding: 0;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+    }
+    
+    .lyran-login-card {
+        padding: 32px 24px;
+        width: 100%;
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .lyran-login-wrapper {
+        width: 100%;
+        padding: 16px;
+    }
+}

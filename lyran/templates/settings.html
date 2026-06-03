@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/settings.css' %}">
+
+<div class="lyran-nebula-bg">
+    <div class="lyran-orb lyran-orb-1"></div>
+    <div class="lyran-orb lyran-orb-2"></div>
+</div>
+
+<div class="lyran-settings-layout">
+    <aside class="lyran-settings-nav lyran-glass">
+        <div class="lyran-nav-header">
+            <h2>Settings</h2>
+            <p>MANAGE YOUR EXPERIENCE</p>
+        </div>
+        <nav>
+            <a href="#" class="lyran-nav-item lyran-active"><i data-lucide="user"></i> Profile</a>
+            <a href="#" class="lyran-nav-item"><i data-lucide="layout"></i> Appearance</a>
+            <a href="#" class="lyran-nav-item"><i data-lucide="shield"></i> Security</a>
+            <a href="#" class="lyran-nav-item"><i data-lucide="bell"></i> Notifications</a>
+        </nav>
+    </aside>
+
+    <main class="lyran-settings-content">
+        <section class="lyran-settings-section">
+            <header class="lyran-section-header">
+                <h1>Profile <span class="lyran-gradient-text">Details</span></h1>
+                <p>Update your personal information and how others see you on the platform.</p>
+            </header>
+
+            <div class="lyran-profile-card lyran-glass">
+                <div class="lyran-avatar-upload">
+                    <div class="lyran-avatar-preview">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Abdullah" alt="Avatar">
+                        <button class="lyran-btn-edit-avatar"><i data-lucide="edit-3"></i></button>
+                    </div>
+                    <div class="lyran-avatar-info">
+                        <h3>{{ user.first_name }} {{ user.last_name|default:"" }}</h3>
+                        <p>Joined January 2026</p>
+                        <span class="lyran-badge-pro">Standard Account</span>
+                    </div>
+                </div>
+
+                <form class="lyran-settings-form" method="post">
+                    {% csrf_token %}
+                    <div class="lyran-input-grid">
+                        <div class="lyran-input-group">
+                            <label>FULL NAME</label>
+                            <input type="text" name="full_name" value="{{ user.first_name }} {{ user.last_name }}" class="lyran-glass-input">
+                        </div>
+                    </div>
+                    <div class="lyran-input-grid">
+                        <div class="lyran-input-group">
+                            <label>CURRENT PASSWORD</label>
+                            <input type="password" name="current_password" class="lyran-glass-input" placeholder="Enter current password">
+                        </div>
+                        <div class="lyran-input-group">
+                            <label>NEW PASSWORD</label>
+                            <input type="password" name="new_password" class="lyran-glass-input" placeholder="Enter new password">
+                        </div>
+                        <div class="lyran-input-group">
+                            <label>CONFIRM NEW PASSWORD</label>
+                            <input type="password" name="confirm_password" class="lyran-glass-input" placeholder="Confirm new password">
+                        </div>
+                    </div>
+                    <button type="submit" class="lyran-btn-save">Update Profile</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+});
+</script>
+{% endblock %}

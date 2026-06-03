@@ -1,0 +1,114 @@
+/* =========================================
+   LYRAN BASE STYLES
+========================================= */
+
+:root {
+    --lyran-bg-deep: #0a0a18;
+    --lyran-bg-panel: #111124;
+    --lyran-neon-cyan: #00ffff;
+    --lyran-electric-violet: #8b5cf6;
+    --lyran-text-white: #ffffff;
+    --lyran-text-dim: #94a3b8;
+    --lyran-glass-bg: rgba(255, 255, 255, 0.03);
+    --lyran-glass-border: rgba(255, 255, 255, 0.08);
+    --lyran-success: #10b981;
+    --lyran-error: #ff4b4b;
+    --lyran-warning: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--lyran-bg-deep);
+    color: var(--lyran-text-white);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+}
+
+/* Utility Classes */
+.lyran-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.lyran-btn {
+    background: var(--lyran-electric-violet);
+    color: var(--lyran-text-white);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.lyran-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lyran-container {
+        padding: 0 16px;
+    }
+}
+
+/* Global Transitions */
+* {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Loading States */
+.lyran-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.lyran-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--lyran-glass-border);
+    border-top: 2px solid var(--lyran-neon-cyan);
+    border-radius: 50%;
+    animation: lyran-spin 1s linear infinite;
+}
+
+@keyframes lyran-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Focus States */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--lyran-neon-cyan);
+    outline-offset: 2px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--lyran-bg-panel);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--lyran-electric-violet);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--lyran-neon-cyan);
+}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="lyran-nebula-bg">
+    <div class="lyran-orb lyran-orb-1"></div>
+    <div class="lyran-orb lyran-orb-2"></div>
+</div>
+
+<main class="lyran-history-layout">
+    <aside class="lyran-profile-sidebar lyran-glass">
+        <div class="lyran-user-identity">
+            <div class="lyran-avatar-ring">
+                <div class="lyran-avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</div>
+                <div class="lyran-status-dot"></div>
+            </div>
+            <h2>{{ user.get_full_name|default:user.username }}</h2>
+            <p>{{ user.email }}</p>
+            <div class="lyran-profile-actions">
+                <a href="{% url 'settings' %}" class="lyran-btn-primary">Edit Profile</a>
+                <a href="{% url 'logout' %}" class="lyran-btn-secondary">Logout</a>
+            </div>
+        </div>
+
+        <div class="lyran-usage-stats lyran-glass-card">
+            <h3>TOKEN USAGE</h3>
+            <div class="lyran-progress-container">
+                <div class="lyran-progress-meta">
+                    <span>Tokens: {{ tokens_used|default:0 }} / {{ total_limit }}</span>
+                    <span>{{ usage_percentage|floatformat:0 }}%</span>
+                </div>
+                <div class="lyran-progress-bar">
+                    <div class="lyran-progress-fill" data-width="{{ usage_percentage|floatformat:0 }}"></div>
+                </div>
+            </div>
+            <div class="lyran-plan-badge">STANDARD ACCOUNT</div>
+        </div>
+    </aside>
+
+    <section class="lyran-archive-view">
+        <header class="lyran-archive-header">
+            <div class="lyran-header-text">
+                <h1>Generation <span class="lyran-gradient-text">History</span></h1>
+                <p>Access and manage your previously generated content.</p>
+            </div>
+        </header>
+
+        <div class="lyran-timeline-list">
+            {% for content in user_content %}
+            <div class="lyran-history-item lyran-glass">
+                <div class="lyran-item-visual" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=100')"></div>
+                <div class="lyran-item-info">
+                    <h3>{{ content.movie_title|truncatechars:50 }}</h3>
+                    <div class="lyran-item-meta">
+                        <span><i data-lucide="calendar"></i> {{ content.created_at|date:"M d, Y" }}</span>
+                        <span class="lyran-category">{{ content.get_content_type_display|default:"General" }}</span>
+                        <span class="lyran-tokens">{{ content.tokens_used }} tokens</span>
+                    </div>
+                </div>
+                <div class="lyran-item-actions">
+                    <a href="{% url 'view_content' content.id %}" class="lyran-btn-view"><i data-lucide="eye"></i> View</a>
+                    <a href="{% url 'delete_content' content.id %}" class="lyran-btn-delete"><i data-lucide="trash-2"></i></a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="lyran-empty-state lyran-glass">
+                <i data-lucide="file-text"></i>
+                <h3>No content yet</h3>
+                <p>Start generating content to see your history here.</p>
+                <a href="{% url 'generate' %}" class="lyran-btn-primary">Create Content</a>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="lyran-btn-load-more lyran-glass">Load More History</a>
+        {% endif %}
+    </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    
+    // Set progress bar width from data attribute
+    const progressFill = document.querySelector('.lyran-progress-fill');
+    if (progressFill) {
+        const width = progressFill.getAttribute('data-width');
+        progressFill.style.width = width + '%';
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/privacy.css' %}">
+
+<div class="lyran-nebula-bg">
+    <div class="lyran-orb lyran-orb-1"></div>
+    <div class="lyran-orb lyran-orb-2"></div>
+</div>
+
+<div class="lyran-privacy-container">
+    <main class="lyran-main-content">
+        <header class="lyran-page-header">
+            <div class="lyran-hero-content">
+                <h1 class="lyran-page-title">Privacy <span class="lyran-gradient-text">Policy</span></h1>
+                <p class="lyran-page-subtitle">Your privacy is our priority. Learn how we protect your data and respect your rights.</p>
+            </div>
+        </header>
+
+        <section class="lyran-privacy-content">
+            <div class="lyran-privacy-card lyran-glass">
+                <h2>Information We Collect</h2>
+                <p>We collect information you provide directly to us, such as when you create an account, use our services, or contact us for support. This may include:</p>
+                <ul>
+                    <li>Name and email address</li>
+                    <li>Content you generate using our service</li>
+                    <li>Usage patterns and preferences</li>
+                    <li>Technical information about your device</li>
+                </ul>
+            </div>
+
+            <div class="lyran-privacy-card lyran-glass">
+                <h2>How We Use Your Information</h2>
+                <p>We use the information we collect to provide, maintain, and improve our services:</p>
+                <ul>
+                    <li>To provide and maintain our AI content generation service</li>
+                    <li>To personalize your experience and remember your preferences</li>
+                    <li>To communicate with you about service updates</li>
+                    <li>To analyze usage patterns and improve our algorithms</li>
+                    <li>To ensure security and prevent fraud</li>
+                </ul>
+            </div>
+
+            <div class="lyran-privacy-card lyran-glass">
+                <h2>Data Protection</h2>
+                <p>We implement appropriate security measures to protect your personal information:</p>
+                <ul>
+                    <li>Secure HTTPS encryption for all data transmission</li>
+                    <li>Regular security audits and updates</li>
+                    <li>Limited access to personal data</li>
+                    <li>Secure data storage with industry-standard protocols</li>
+                    <li>Regular backups and disaster recovery plans</li>
+                </ul>
+            </div>
+
+            <div class="lyran-privacy-card lyran-glass">
+                <h2>Your Rights</h2>
+                <p>You have the following rights regarding your personal information:</p>
+                <ul>
+                    <li>Access to your personal data</li>
+                    <li>Correction of inaccurate information</li>
+                    <li>Deletion of your account and data</li>
+                    <li>Opt-out of marketing communications</li>
+                    <li>Data portability to other services</li>
+                </ul>
+            </div>
+
+            <div class="lyran-privacy-card lyran-glass">
+                <h2>Contact Us About Privacy</h2>
+                <p>If you have questions or concerns about this Privacy Policy, please contact us:</p>
+                <ul>
+                    <li>Email: privacy@lyran-ai.com</li>
+                    <li>Address: Privacy Department, Lyran-AI</li>
+                    <li>Response time: Within 48 hours</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+});
+</script>
+{% endblock %}

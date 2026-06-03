@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/view_content.css' %}">
+
+<div class="lyran-nebula-bg">
+    <div class="lyran-orb lyran-orb-1"></div>
+    <div class="lyran-orb lyran-orb-2"></div>
+</div>
+
+<div class="lyran-content-wrapper">
+    <main class="lyran-content-viewer">
+        <div class="lyran-content-header">
+            <div class="lyran-breadcrumb">
+                <a href="{% url 'profile' %}">Profile</a>
+                <span class="lyran-separator">/</span>
+                <span>Movie Review</span>
+            </div>
+            
+            <div class="lyran-content-actions-top">
+                <a href="{% url 'delete_content' content.id %}" class="lyran-btn-icon lyran-btn-danger" title="Delete content">
+                    <i data-lucide="trash-2"></i>
+                </a>
+            </div>
+        </div>
+
+        <article class="lyran-content-item lyran-glass">
+            <div class="lyran-content-meta">
+                <h1 class="lyran-content-title">{{ content.movie_title }}</h1>
+                <div class="lyran-meta-info">
+                    <span class="lyran-tag lyran-tag-movie-review">
+                        Movie Review
+                    </span>
+                    <span class="lyran-tokens">{{ content.tokens_used }} tokens</span>
+                    <span class="lyran-date">{{ content.created_at|date:"M d, Y H:i" }}</span>
+                </div>
+            </div>
+            
+            <div class="lyran-content-body">
+                {{ content.content|linebreaks }}
+            </div>
+        </article>
+
+        <div class="lyran-content-footer">
+            <div class="lyran-footer-actions">
+                <a href="{% url 'profile' %}" class="lyran-btn-secondary">
+                    <i data-lucide="arrow-left"></i>
+                    Back to Profile
+                </a>
+                <a href="{% url 'generate' %}" class="lyran-btn-primary">
+                    <i data-lucide="film"></i>
+                    Generate New Review
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+});
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+function showMessage(message, type) {
+    // Create message element
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `lyran-alert lyran-alert-${type}`;
+    messageDiv.textContent = message;
+    messageDiv.style.cssText = `
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        z-index: 1001;
+        padding: 16px 20px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: opacity 0.3s ease;
+        backdrop-filter: blur(10px);
+    `;
+    
+    if (type === 'success') {
+        messageDiv.style.cssText += `
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+        `;
+    } else {
+        messageDiv.style.cssText += `
+            background: rgba(255, 75, 75, 0.1);
+            border: 1px solid #ff4b4b;
+            color: #ff4b4b;
+        `;
+    }
+    
+    document.body.appendChild(messageDiv);
+    
+    // Auto-remove after 3 seconds
+    setTimeout(() => {
+        messageDiv.style.opacity = '0';
+        setTimeout(() => {
+            document.body.removeChild(messageDiv);
+        }, 300);
+    }, 3000);
+}
+</script>
+{% endblock %}

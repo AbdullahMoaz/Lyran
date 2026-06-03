@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+<div class="lyran-background-layers">
+    <div class="lyran-glow-orb lyran-orb-1"></div>
+    <div class="lyran-glow-orb lyran-orb-2"></div>
+</div>
+
+<main class="lyran-page-content">
+    <section class="lyran-hero-section">
+        <div class="lyran-container">
+            <div class="lyran-hero-grid">
+                <div class="lyran-hero-text">
+                    <div class="lyran-badge">v1.0 NOW LIVE</div>
+                    <h1 class="lyran-hero-title">Review Without <span class="lyran-gradient-text">Boundaries</span></h1>
+                    <p class="lyran-hero-description">
+                        Experience the world's most advanced AI movie review generator. 
+                        Built for movie enthusiasts and critics.
+                    </p>
+                    <div class="lyran-cta-group">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'generate' %}" class="lyran-btn-primary">Generate Reviews</a>
+                            <a href="{% url 'profile' %}" class="lyran-btn-outline">View Profile</a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="lyran-btn-primary">Start Generating</a>
+                            <a href="{% url 'signup' %}" class="lyran-btn-outline">Sign Up</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="lyran-hero-visual">
+                    <div class="lyran-hologram-container">
+                        <div class="lyran-hologram-card">
+                            <div class="lyran-hologram-content">
+                                <i data-lucide="cpu" class="lyran-holo-icon"></i>
+                                <div class="lyran-holo-stats">
+                                    <div class="lyran-stat-bar"></div>
+                                    <div class="lyran-stat-bar lyran-short"></div>
+                                </div>
+                            </div>
+                            <div class="lyran-hologram-glare"></div>
+                        </div>
+                        <div class="lyran-hologram-ring"></div>
+                        <div class="lyran-hologram-ring lyran-outer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lyran-features-section">
+        <div class="lyran-container">
+            <div class="lyran-section-header">
+                <h2>Engineered for Excellence</h2>
+                <p>Powerful tools that feel like magic, backed by rigorous training.</p>
+            </div>
+            <div class="lyran-features-grid">
+                <div class="lyran-feature-card lyran-glass">
+                    <i data-lucide="zap"></i>
+                    <h3>Sub-Second Latency</h3>
+                    <p>Real-time feedback loops that keep you in the creative flow state.</p>
+                </div>
+                <div class="lyran-feature-card lyran-glass">
+                    <i data-lucide="shield-check"></i>
+                    <h3>Neural Privacy</h3>
+                    <p>Your data stays yours. We do not use or sell your data.</p>
+                </div>
+                <div class="lyran-feature-card lyran-glass">
+                    <i data-lucide="box"></i>
+                    <h3>Infinite Context</h3>
+                    <p>Industry-leading 10k token window for massive world-building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lyran-how-it-works">
+        <div class="lyran-container">
+            <h2 class="lyran-section-title">Workflow Pipeline</h2>
+            <div class="lyran-steps-grid">
+                <div class="lyran-step-card">
+                    <div class="lyran-step-num">01</div>
+                    <h3>Conceptualize</h3>
+                    <p>Define your core parameters, characters, and tonal direction.</p>
+                    <div class="lyran-step-line"></div>
+                </div>
+                <div class="lyran-step-card">
+                    <div class="lyran-step-num">02</div>
+                    <h3>Neural Synthesis</h3>
+                    <p>Lyran generates high-fidelity drafts using Gen-AI model.</p>
+                    <div class="lyran-step-line"></div>
+                </div>
+                <div class="lyran-step-card">
+                    <div class="lyran-step-num">03</div>
+                    <h3>Refine & Deploy</h3>
+                    <p>Fine-tune your draft and export in pdf.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lyran-testimonials">
+        <div class="lyran-container">
+            <div class="lyran-testimonial-wrapper lyran-glass">
+                <div class="lyran-testimonial-content">
+                    <div class="lyran-quote-icon"><i data-lucide="quote"></i></div>
+                    <p class="lyran-testimonial-text">
+                        "The precision of Lyran-AI is unmatched. This is trainied only to work on specific domain."
+                    </p>
+                    <div class="lyran-user-meta">
+                        <div class="lyran-avatar">A</div>
+                        <div class="lyran-meta-text">
+                            <strong>Abdullah Moaz</strong>
+                            <span>Student Islamia University Bahawalpur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lyran-cta-section">
+        <div class="lyran-container">
+            <div class="lyran-cta-glass-card">
+                <div class="lyran-cta-content">
+                    <h2 class="lyran-cta-title">Ready to build <span class="lyran-gradient-text">extraordinary?</span></h2>
+                    <p>Join the future of AI and creativitity today.</p>
+                    <a href="{% url 'signup' %}" class="lyran-btn-primary lyran-glow-pulse">Get Started</a>
+                </div>
+                <div class="lyran-cta-visual-glow"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    
+    // 1. Hologram 3D Tilt (Preserved)
+    const holoCard = document.querySelector('.lyran-hologram-card');
+    const container = document.querySelector('.lyran-hologram-container');
+
+    container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (centerY - y) / 10;
+        const rotateY = (x - centerX) / 10;
+        holoCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    container.addEventListener('mouseleave', () => {
+        holoCard.style.transform = `rotateY(-20deg) rotateX(10deg)`;
+        holoCard.style.transition = "transform 0.5s ease";
+    });
+
+    // 2. Scroll-Reveal Logic
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('lyran-reveal-active');
+            }
+        });
+    }, observerOptions);
+
+    // Apply reveal to all major sections
+    const revealTargets = document.querySelectorAll('.lyran-feature-card, .lyran-step-card, .lyran-testimonial-wrapper, .lyran-cta-glass-card');
+    revealTargets.forEach(target => {
+        target.classList.add('lyran-reveal-hidden');
+        observer.observe(target);
+    });
+
+    // Inject Reveal CSS
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .lyran-reveal-hidden { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .lyran-reveal-active { opacity: 1; transform: translateY(0); }
+    `;
+    document.head.appendChild(style);
+});
+</script>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<main class="lyran-login-wrapper">
+    <div class="lyran-login-card">
+        {% if messages %}
+            <div class="lyran-messages">
+                {% for message in messages %}
+                    <div class="lyran-alert lyran-alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <header class="lyran-card-header">
+            <h1>Log In</h1>
+            <p>Welcome back to Lyran-AI.</p>
+        </header>
+
+        <form id="lyran-login-form" method="post">
+            {% csrf_token %}
+            <div class="lyran-input-group">
+                <label>Username</label>
+                <div class="lyran-input-wrapper">
+                    <i data-lucide="user" class="lyran-input-icon"></i>
+                    <input type="text" name="username" placeholder="Your Username" required>
+                </div>
+            </div>
+
+            <div class="lyran-input-group">
+                <div class="lyran-label-row">
+                    <label>Password</label>
+                    <a href="#" class="lyran-forgot-link">Forgot Password?</a>
+                </div>
+                <div class="lyran-input-wrapper">
+                    <i data-lucide="lock" class="lyran-input-icon"></i>
+                    <input type="password" name="password" placeholder="•••••" required>
+                </div>
+            </div>
+
+            <div class="lyran-options-row">
+                <label class="lyran-checkbox-container">
+                    <input type="checkbox" name="remember">
+                    <span class="lyran-checkmark"></span>
+                    Remember Me
+                </label>
+            </div>
+
+            <button type="submit" class="lyran-login-btn">Log In</button>
+        </form>
+
+        <footer class="lyran-card-footer">
+            <p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a></p>
+        </footer>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+});
+</script>
+{% endblock %}

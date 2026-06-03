@@ -1,0 +1,210 @@
+/* =========================================
+   LYRAN SIGNUP PAGE STYLES
+========================================= */
+
+:root {
+    --lyran-bg-dark: #0f0f1b;
+    --lyran-card-bg: #161624;
+    --lyran-input-bg: #0d0d18;
+    --lyran-accent-blue: #3b42ff;
+    --lyran-text-white: #ffffff;
+    --lyran-text-muted: #94a3b8;
+    --lyran-border-glow: rgba(59, 66, 255, 0.3);
+    --lyran-border-subtle: rgba(255, 255, 255, 0.05);
+    --lyran-error-red: #ff4d4d;
+    --lyran-success-green: #10b981;
+}
+
+/* Signup Page Styles */
+.lyran-signup-wrapper {
+    width: 50%;
+    max-width: 520px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0 auto;
+    position: relative;
+}
+
+.lyran-signup-card {
+    background: var(--lyran-card-bg);
+    padding: 50px;
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--lyran-border-subtle);
+    text-align: center;
+    width: 100%;
+    position: relative;
+}
+
+.lyran-card-header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+}
+
+.lyran-card-header p {
+    color: var(--lyran-text-muted);
+    font-size: 1rem;
+    margin-bottom: 40px;
+}
+
+/* Form Layout */
+.lyran-input-group {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.lyran-input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--lyran-text-muted);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: capitalize;
+}
+
+.lyran-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lyran-input-icon {
+    position: absolute;
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    color: var(--lyran-text-muted);
+}
+
+input {
+    width: 100%;
+    background: var(--lyran-input-bg);
+    border: 1px solid var(--lyran-border-subtle);
+    border-radius: 12px;
+    padding: 15px 15px 15px 48px;
+    color: white;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--lyran-accent-blue);
+    background: rgba(13, 13, 24, 0.8);
+    box-shadow: 0 0 15px var(--lyran-border-glow);
+}
+
+/* Custom Checkbox */
+.lyran-terms-row {
+    margin: 28px 0;
+    text-align: left;
+}
+
+.lyran-checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--lyran-text-muted);
+    line-height: 1.4;
+}
+
+.lyran-checkbox-container input {
+    display: none;
+}
+
+.lyran-checkmark {
+    min-width: 18px;
+    height: 18px;
+    border: 1px solid var(--lyran-text-muted);
+    border-radius: 50%;
+    margin-right: 12px;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.lyran-checkbox-container input:checked + .lyran-checkmark {
+    background: var(--lyran-accent-blue);
+    border-color: var(--lyran-accent-blue);
+}
+
+.lyran-checkbox-container a {
+    color: var(--lyran-accent-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Primary Button */
+.lyran-signup-btn {
+    width: 100%;
+    background: var(--lyran-accent-blue);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(59, 66, 255, 0.4);
+    transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+.lyran-signup-btn:hover {
+    background: #4a51ff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(59, 66, 255, 0.5);
+}
+
+.lyran-card-footer p {
+    font-size: 0.9rem;
+    color: var(--lyran-text-muted);
+}
+
+.lyran-card-footer a {
+    color: var(--lyran-accent-blue);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lyran-signup-wrapper {
+        width: 90%;
+        padding: 0;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+    }
+    
+    .lyran-signup-card {
+        padding: 32px 24px;
+        width: 100%;
+        margin: 0;
+    }
+    
+    .lyran-input-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .lyran-signup-wrapper {
+        width: 100%;
+        padding: 16px;
+    }
+    
+    .lyran-signup-card {
+        padding: 24px 20px;
+    }
+}
